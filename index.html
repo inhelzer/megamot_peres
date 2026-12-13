@@ -191,12 +191,12 @@
     .selection-buttons{display:grid;grid-template-columns:1fr;gap:0;border-top:0}
     .selection-button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px;padding:10px 0;border:0;border-bottom:1px solid #d2d2d2;border-radius:0;background:#fff;text-decoration:none;transition:background .16s}
     .selection-button b{font-size:18px;color:#111}.selection-button small{font-size:15px;color:#555}
-    .selection-button:hover{transform:none;border-color:#d2d2d2;background:#f5f5f5}
+    .selection-button:hover{transform:none;border-color:#d2d2d2;background:#fff}
     .selection-note{margin:15px 0 0;font-size:14px;color:#555}
     .integrated-buttons{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid #d2d2d2}
     .integrated-button,.integrated-button:nth-child(2){display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:82px;padding:12px 0;border:0;border-bottom:1px solid #d2d2d2;border-radius:0;background:#fff;text-decoration:none}
     .integrated-button b{font-size:20px;color:#111}.integrated-button span{font-size:16px;color:#555}
-    .integrated-button:hover{transform:none;background:#f5f5f5}
+    .integrated-button:hover{transform:none;background:#fff}
     .school-info-row{margin-top:24px}
     @media(max-width:900px){.selection-options{grid-template-columns:minmax(0,1.45fr) minmax(230px,.9fr)}.regular-route{padding-left:24px}.integrated-route{padding-right:24px}.selection-groups{gap:18px}.selection-route-head{min-height:150px}}
     @media(max-width:650px){.banner-logo{left:4%;top:7%;width:clamp(58px,15vw,90px)}.banner-copy{inset:7% 4% auto 23%}.banner-kicker{font-size:clamp(10px,2.7vw,15px);margin-bottom:.45em}.banner-copy h1{font-size:clamp(25px,7.2vw,45px);line-height:1.02}.banner-copy p{font-size:clamp(15px,4vw,23px);margin-top:.45em}.selection-options{grid-template-columns:1fr;gap:24px}.regular-route{padding:22px 0 0}.integrated-route{padding:22px 0 0;border-right:0;border-top:1px solid #222}.selection-route-head{min-height:0;padding-bottom:16px;margin-bottom:11px}.selection-groups{grid-template-columns:1fr 1fr;gap:16px}.group-title{display:block;min-height:63px}.group-title span{display:block;margin-top:4px}.selection-button{min-height:58px;align-items:flex-start;flex-direction:column;justify-content:center;gap:1px}.selection-button b{font-size:16px}.selection-button small{font-size:13px}.integrated-button{min-height:68px}}
@@ -208,14 +208,21 @@
     .banner-links{display:flex;align-items:center;gap:28px;margin-top:clamp(16px,2vw,30px);pointer-events:auto}
     .banner-links a{color:#fff;text-decoration:none;font-size:clamp(16px,1.8vw,25px);font-weight:700;border-bottom:1px solid rgba(255,255,255,.85);padding-bottom:3px}
     .banner-links a:hover{border-bottom-width:3px}
+    .banner-details-button{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 16px;background:#fff;color:#111;border:1px solid #fff;text-decoration:none;font-weight:800;font-size:clamp(15px,1.6vw,21px);pointer-events:auto}
+    .banner-details-button:hover{background:transparent;color:#fff}
     .selection-section-heading{margin-bottom:20px}
     .selection-options{align-items:stretch}
     .integrated-route{height:100%;align-self:stretch;border-right:1px solid #222}
     .selection-footnotes{display:grid;gap:4px;margin:18px 0 4px;font-size:15px;line-height:1.45;color:#333}
     .selection-footnotes div{display:flex;gap:8px;align-items:baseline}
     .selection-footnotes span{font-weight:700}
+    .integrated-route{border-right:0}
+    .selection-button:hover,.selection-button:focus-visible{background:#fff;border-color:#d2d2d2}
+    .selection-button:hover b,.selection-button:hover small,.selection-button:focus-visible b,.selection-button:focus-visible small{color:#c62828}
+    .integrated-button:hover,.integrated-button:focus-visible{background:#fff}
+    .integrated-button:hover b,.integrated-button:hover span,.integrated-button:focus-visible b,.integrated-button:focus-visible span{color:#c62828}
     .program-icon{display:none!important}
-    @media(max-width:650px){.banner-links{gap:16px;margin-top:12px}.banner-links a{font-size:clamp(13px,3.6vw,17px)}.integrated-route{height:auto;border-right:0;border-top:1px solid #222}}
+    @media(max-width:650px){.banner-links{gap:16px;margin-top:12px}.banner-links a{font-size:clamp(13px,3.6vw,17px)}.banner-details-button{margin-top:10px;padding:7px 11px;font-size:14px}.integrated-route{height:auto;border-right:0;border-top:1px solid #222}}
 
     /* Major details open as focused, internally scrollable dialogs. */
     .programs,.pathways{display:none!important}
@@ -294,7 +301,7 @@
     <section class="hero-banner" aria-labelledby="hero-title">
       <img class="hero-banner-image" src="assets/site/hero.jpg" alt="דמויות צבעוניות שנוצרו בפרויקטים של תלמידי קמפוס פרס חולון, על רקע טורקיז" fetchpriority="high">
       <img class="banner-logo" src="assets/site/logo.png" alt="" aria-hidden="true">
-      <div class="banner-copy"><span class="banner-kicker">מגמות הלימוד · תשפ״ח</span><h1 id="hero-title">קמפוס פרס חולון</h1><p>ברוח הייטק היי</p><nav class="banner-links" aria-label="קישורים"><a href="https://www.hadash-holon.org.il/" target="_blank" rel="noopener">לאתר בית הספר</a><a href="#contact">יצירת קשר</a></nav></div>
+      <div class="banner-copy"><span class="banner-kicker">מגמות הלימוד · תשפ״ח</span><h1 id="hero-title">קמפוס פרס חולון</h1><p>ברוח הייטק היי</p><nav class="banner-links" aria-label="קישורים"><a href="https://www.hadash-holon.org.il/" target="_blank" rel="noopener">לאתר בית הספר</a><a href="#contact">יצירת קשר</a></nav><a class="banner-details-button" href="#choice">לחצו לפירוט נוסף <span aria-hidden="true">↓</span></a></div>
     </section>
 
     <section class="section choice-section" id="choice">
@@ -305,10 +312,10 @@
             <div class="selection-route-head"><span class="selection-label">אפשרות 1</span><h3 id="regular-choice-title">בחירת שתי מגמות</h3><p>בוחרים מגמה אחת מכל גוש. כל מגמה היא בהיקף 5 יח״ל.</p></div>
             <div class="selection-groups">
               <div class="selection-group group-a-select"><div class="group-title"><h4>גוש א׳</h4><span>בחרו מגמה אחת</span></div><div class="selection-buttons">
-                <a class="selection-button" href="#cinema"><b>קולנוע</b><small>5 יח״ל</small></a><a class="selection-button" href="#biology"><b>ביולוגיה</b><small>5 יח״ל</small></a><a class="selection-button" href="#physics"><b>פיזיקה</b><small>5 יח״ל</small></a><a class="selection-button" href="#makers"><b>עיצוב מוצר / מייקרס</b><small>5 יח״ל</small></a>
+                <a class="selection-button" href="#cinema"><b>קולנוע</b><small>5 יח״ל</small></a><a class="selection-button" href="#biology"><b>ביולוגיה</b><small>5 יח״ל</small></a><a class="selection-button" href="#physics"><b>פיזיקה</b><small>5 יח״ל</small></a><a class="selection-button" href="#makers"><b>עיצוב מוצר / מייקרס*</b><small>5 יח״ל</small></a>
               </div></div>
               <div class="selection-group group-b-select"><div class="group-title"><h4>גוש ב׳</h4><span>בחרו מגמה אחת</span></div><div class="selection-buttons">
-                <a class="selection-button" href="#theatre"><b>תיאטרון</b><small>5 יח״ל</small></a><a class="selection-button" href="#leadership"><b>מנהיגות לשינוי חברתי</b><small>5 יח״ל</small></a><a class="selection-button" href="#social"><b>מדעי החברה</b><small>5 יח״ל</small></a><a class="selection-button" href="#computers"><b>מדעי המחשב</b><small>5 יח״ל</small></a>
+                <a class="selection-button" href="#theatre"><b>תיאטרון</b><small>5 יח״ל</small></a><a class="selection-button" href="#leadership"><b>מנהיגות לשינוי חברתי</b><small>5 יח״ל</small></a><a class="selection-button" href="#social"><b>מדעי החברה</b><small>5 יח״ל</small></a><a class="selection-button" href="#computers"><b>מדעי המחשב*</b><small>5 יח״ל</small></a>
               </div></div>
             </div>
             <div class="selection-footnotes" aria-label="הערות לבחירת המגמות"><div><span aria-hidden="true">*</span> מדמ״ח - אפשרות להרחבה של 5 יח״ל נוספות בפיתוח משחקי מחשב</div><div><span aria-hidden="true">*</span> עיצוב מוצר - אפשרות להרחבה ל-10 יח״ל</div><div><span aria-hidden="true">*</span> אי אפשר לשלב בין מגמות עיצוב מוצר ומדמ״ח</div></div>
