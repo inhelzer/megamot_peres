@@ -260,7 +260,7 @@
     .program-dialog-content.pdf-popup-dialog .program-top .units{display:none}
     .program-dialog-content.pdf-popup-dialog .major-site-link{margin:0}
     .program-dialog-content .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-    .pdf-popup-page{display:block;width:100%;height:auto;margin:0 auto;background:#fff}
+    .pdf-popup-document{display:block;width:100%;height:min(78dvh,1100px);min-height:min(480px,78dvh);margin:0 auto;border:0;background:#fff}.pdf-popup-open-link{display:inline-block;margin:10px 0 0;color:#171717;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
     .biology-dialog .program-body .source-label{margin-top:28px}
     .biology-dialog .program-body .source-line{margin-bottom:12px}
     .physics-topic{padding:15px 0;border-top:1px solid #bbb}
@@ -582,16 +582,16 @@
       const sources = [...document.querySelectorAll('.programs .program-card, .pathways .pathway-card')];
       const dialogs = new Map();
       const pdfPopupPages = {
-        cinema: 'assets/site/programs/cinema.jpg?v=3',
-        biology: 'assets/site/programs/biology.jpg?v=3',
-        physics: 'assets/site/programs/physics.jpg?v=3',
-        makers: 'assets/site/programs/makers.jpg?v=3',
-        theatre: 'assets/site/programs/theatre.jpg?v=3',
-        computers: 'assets/site/programs/computers.jpg?v=3',
-        social: 'assets/site/programs/social.jpg?v=3',
-        leadership: 'assets/site/programs/leadership.jpg?v=3',
-        'design-arts': 'assets/site/programs/design-arts.jpg?v=3',
-        'design-leadership': 'assets/site/programs/design-leadership.jpg?v=3'
+        cinema: 'assets/site/programs-pdf/cinema.pdf',
+        biology: 'assets/site/programs-pdf/biology.pdf',
+        physics: 'assets/site/programs-pdf/physics.pdf',
+        makers: 'assets/site/programs-pdf/makers.pdf',
+        theatre: 'assets/site/programs-pdf/theatre.pdf',
+        computers: 'assets/site/programs-pdf/computers.pdf',
+        social: 'assets/site/programs-pdf/social.pdf',
+        leadership: 'assets/site/programs-pdf/leadership.pdf',
+        'design-arts': 'assets/site/programs-pdf/design-arts.pdf',
+        'design-leadership': 'assets/site/programs-pdf/design-leadership.pdf'
       };
 
       for (const source of sources) {
@@ -717,14 +717,20 @@
           content.querySelector('.path-tag')?.remove();
           content.classList.remove('has-reference-gallery');
           content.classList.add('pdf-popup-dialog');
-          const pageImage = document.createElement('img');
-          pageImage.className = 'pdf-popup-page';
-          pageImage.src = pdfPopupPages[sourceId];
-          pageImage.alt = `עמוד המגמה ${popupTitle}, כפי שעוצב בקובץ המקור`;
-          pageImage.loading = 'lazy';
+          const documentFrame = document.createElement('iframe');
+          documentFrame.className = 'pdf-popup-document';
+          documentFrame.src = `${pdfPopupPages[sourceId]}#view=FitH`;
+          documentFrame.title = `מסמך PDF: ${popupTitle}`;
+          documentFrame.loading = 'lazy';
+          const openLink = document.createElement('a');
+          openLink.className = 'pdf-popup-open-link';
+          openLink.href = pdfPopupPages[sourceId];
+          openLink.target = '_blank';
+          openLink.rel = 'noopener';
+          openLink.textContent = 'פתיחת המסמך בחלון חדש';
           const top = content.querySelector('.program-top');
-          if (top) top.after(pageImage);
-          else content.insertBefore(pageImage, content.firstChild);
+          if (top) top.after(documentFrame, openLink);
+          else content.insertBefore(documentFrame, content.firstChild);
         }
 
         if (sourceId === 'cinema' || sourceId === 'makers' || sourceId === 'theatre') {
