@@ -708,12 +708,13 @@
         }
 
         if (pdfPopupPages[sourceId]) {
-          const heading = content.querySelector('.program-top h3');
+          const heading = content.querySelector('.program-top h3, h3');
           const popupTitle = heading?.textContent?.trim() || 'פרטי המגמה';
           heading?.classList.add('visually-hidden');
-          content.querySelector('.program-top .units')?.remove();
-          content.querySelector('.program-body')?.classList.add('visually-hidden');
+          content.querySelector('.program-top .units, .units')?.remove();
+          content.querySelector('.program-body, .pathway-body')?.classList.add('visually-hidden');
           content.querySelector('.dialog-gallery')?.remove();
+          content.querySelector('.path-tag')?.remove();
           content.classList.remove('has-reference-gallery');
           content.classList.add('pdf-popup-dialog');
           const pageImage = document.createElement('img');
@@ -721,7 +722,9 @@
           pageImage.src = pdfPopupPages[sourceId];
           pageImage.alt = `עמוד המגמה ${popupTitle}, כפי שעוצב בקובץ המקור`;
           pageImage.loading = 'lazy';
-          content.querySelector('.program-top')?.after(pageImage);
+          const top = content.querySelector('.program-top');
+          if (top) top.after(pageImage);
+          else content.insertBefore(pageImage, content.firstChild);
         }
 
         if (sourceId === 'cinema' || sourceId === 'makers' || sourceId === 'theatre') {
