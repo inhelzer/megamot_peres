@@ -321,13 +321,9 @@
       .school-dialog-points section{padding:12px 0;background:transparent}
     }
       .pdf-popup-viewer{width:100%;max-width:100%;margin:8px auto 0}
-    .pdf-zoom-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin:7px 0 10px;flex-wrap:wrap}
-    .pdf-zoom-controls button{min-width:40px;min-height:40px;padding:4px 10px;border:1px solid #777;border-radius:4px;background:#fff;color:#171717;font:600 20px Assistant,Arial,sans-serif;cursor:pointer}
-    .pdf-zoom-controls .pdf-zoom-reset{font-size:14px}
-    .pdf-zoom-controls .pdf-zoom-hint{font-size:12px;color:#555}
-    .pdf-popup-scroll{width:100%;height:min(66dvh,900px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;text-align:center;background:#f4f4f4}
-    .pdf-popup-page{display:block;width:100%;height:auto;max-width:none;margin:0 auto;background:#fff;user-select:none;-webkit-user-drag:none}
-    @media(max-width:600px){.pdf-popup-scroll{height:66dvh}.pdf-zoom-controls .pdf-zoom-hint{flex-basis:100%;text-align:center}}
+    .pdf-popup-scroll{width:100%;height:min(66dvh,900px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;text-align:center;background:#fff}
+    .pdf-popup-page{display:block;width:100%;height:auto;max-width:none;margin:0 auto;background:#fff;clip-path:inset(0 0 3% 0);user-select:none;-webkit-user-drag:none}
+    @media(max-width:600px){.pdf-popup-scroll{height:66dvh}}
   </style>
 </head>
 <body>
@@ -769,22 +765,18 @@
           content.classList.add('pdf-popup-dialog');
           const imageMap = { cinema: 'cinema', biology: 'biology', physics: 'physics', makers: 'makers', theatre: 'theatre', computers: 'computers', social: 'social', leadership: 'leadership', 'design-arts': 'design-arts', 'design-leadership': 'design-leadership' };
           const viewer = document.createElement('section'); viewer.className = 'pdf-popup-viewer'; viewer.setAttribute('aria-label', 'תצוגת מסמך ' + popupTitle);
-          const controls = document.createElement('div'); controls.className = 'pdf-zoom-controls';
-          const zoomOut = document.createElement('button'); zoomOut.type = 'button'; zoomOut.textContent = '−'; zoomOut.setAttribute('aria-label', 'הקטנת תצוגה');
-          const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'pdf-zoom-reset'; reset.textContent = 'התאמה למסך'; reset.setAttribute('aria-label', 'התאמת המסמך למסך');
-          const zoomIn = document.createElement('button'); zoomIn.type = 'button'; zoomIn.textContent = '+'; zoomIn.setAttribute('aria-label', 'הגדלת תצוגה');
-          const hint = document.createElement('span'); hint.className = 'pdf-zoom-hint'; hint.textContent = 'אפשר להגדיל או להקטין בצביטה'; controls.append(zoomOut, reset, zoomIn, hint);
           const scroll = document.createElement('div'); scroll.className = 'pdf-popup-scroll';
           const page = document.createElement('img'); page.className = 'pdf-popup-page'; page.src = 'assets/site/programs/' + imageMap[sourceId] + '.jpg?v=3'; page.alt = 'עמוד המגמה ' + popupTitle; page.draggable = false; scroll.append(page);
-          viewer.append(controls, scroll); const top = content.querySelector('.program-top'); if (top) top.after(viewer); else content.insertBefore(viewer, content.firstChild);
+          viewer.append(scroll); const top = content.querySelector('.program-top'); if (top) top.after(viewer); else content.insertBefore(viewer, content.firstChild);
           let zoom = 1, baseWidth = 0, pinchDistance = 0, pinchZoom = 1;
+          const mobileTouch = window.matchMedia('(max-width: 700px) and (pointer: coarse)').matches;
           const setZoom = (value) => { if (!baseWidth) baseWidth = scroll.clientWidth; zoom = Math.max(0.5, Math.min(4, value)); page.style.width = (baseWidth * zoom) + 'px'; page.style.marginInline = zoom < 1 ? 'auto' : '0'; };
-          page.addEventListener('load', () => { baseWidth = scroll.clientWidth; setZoom(1); });
-          zoomIn.addEventListener('click', () => setZoom(zoom + 0.25)); zoomOut.addEventListener('click', () => setZoom(zoom - 0.25)); reset.addEventListener('click', () => { scroll.scrollTo(0, 0); setZoom(1); });
           const touchDistance = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-          scroll.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { e.preventDefault(); if (!baseWidth) baseWidth = scroll.clientWidth; pinchDistance = touchDistance(e.touches); pinchZoom = zoom; } }, { passive: false });
-          scroll.addEventListener('touchmove', (e) => { if (e.touches.length === 2 && pinchDistance) { e.preventDefault(); setZoom(pinchZoom * touchDistance(e.touches) / pinchDistance); } }, { passive: false });
-          scroll.addEventListener('touchend', (e) => { if (e.touches.length < 2) pinchDistance = 0; });
+          if (mobileTouch) {
+            scroll.addEventListener('touchstart', (e) => { if (e.touches.length === 2) { e.preventDefault(); if (!baseWidth) baseWidth = scroll.clientWidth; pinchDistance = touchDistance(e.touches); pinchZoom = zoom; } }, { passive: false });
+            scroll.addEventListener('touchmove', (e) => { if (e.touches.length === 2 && pinchDistance) { e.preventDefault(); setZoom(pinchZoom * touchDistance(e.touches) / pinchDistance); } }, { passive: false });
+            scroll.addEventListener('touchend', (e) => { if (e.touches.length < 2) pinchDistance = 0; });
+          }
         }
 
         if (sourceId === 'cinema' || sourceId === 'makers' || sourceId === 'theatre') {
