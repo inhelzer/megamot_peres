@@ -322,7 +322,7 @@
     }
       .pdf-popup-viewer{width:100%;max-width:100%;margin:8px auto 0}
     .pdf-popup-scroll{width:100%;height:min(66dvh,900px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;text-align:center;background:#fff}
-    .pdf-popup-page{display:block;width:100%;height:auto;max-width:none;margin:0 auto;background:#fff;clip-path:inset(0 0 3% 0);user-select:none;-webkit-user-drag:none}
+    .pdf-popup-page{display:block;width:100%;height:auto;max-width:none;margin:0 auto;background:#fff;user-select:none;-webkit-user-drag:none}
     @media(max-width:600px){.pdf-popup-scroll{height:66dvh}}
   </style>
 </head>
@@ -766,7 +766,7 @@
           const imageMap = { cinema: 'cinema', biology: 'biology', physics: 'physics', makers: 'makers', theatre: 'theatre', computers: 'computers', social: 'social', leadership: 'leadership', 'design-arts': 'design-arts', 'design-leadership': 'design-leadership' };
           const viewer = document.createElement('section'); viewer.className = 'pdf-popup-viewer'; viewer.setAttribute('aria-label', 'תצוגת מסמך ' + popupTitle);
           const scroll = document.createElement('div'); scroll.className = 'pdf-popup-scroll';
-          const page = document.createElement('img'); page.className = 'pdf-popup-page'; page.src = 'assets/site/programs/' + imageMap[sourceId] + '.jpg?v=3'; page.alt = 'עמוד המגמה ' + popupTitle; page.draggable = false; scroll.append(page);
+          const page = document.createElement('img'); page.className = 'pdf-popup-page'; page.src = 'assets/site/programs/' + imageMap[sourceId] + '.jpg?v=4'; page.alt = 'עמוד המגמה ' + popupTitle; page.draggable = false; scroll.append(page);
           viewer.append(scroll); const top = content.querySelector('.program-top'); if (top) top.after(viewer); else content.insertBefore(viewer, content.firstChild);
           let zoom = 1, baseWidth = 0, pinchDistance = 0, pinchZoom = 1;
           const mobileTouch = window.matchMedia('(max-width: 700px) and (pointer: coarse)').matches;
