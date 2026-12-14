@@ -321,9 +321,9 @@
       .school-dialog-points section{padding:12px 0;background:transparent}
     }
       .pdf-popup-viewer{width:100%;max-width:100%;margin:8px auto 0}
-    .pdf-popup-scroll{width:100%;height:min(66dvh,900px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;text-align:center;background:#fff}
+    .pdf-popup-scroll{width:100%;height:auto;max-height:min(66dvh,900px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;text-align:center;background:#fff}
     .pdf-popup-page{display:block;width:100%;height:auto;max-width:none;margin:0 auto;background:#fff;user-select:none;-webkit-user-drag:none}
-    @media(max-width:600px){.pdf-popup-scroll{height:66dvh}}
+    @media(max-width:600px){.pdf-popup-scroll{max-height:66dvh}}
   </style>
 </head>
 <body>
